@@ -1,0 +1,5 @@
+dataset_id,source,url,raw_chars,processed_chars_available,final_chars,sha256,path
+D1_1KB,Pride and Prejudice,https://www.gutenberg.org/files/1342/1342-0.txt,728846,563999,1024,59e55596935c345f5a76f7cd23cd9bd7a93be888723833f89d3c7710bcb5243f,C:\Users\Advan\Downloads\files\graceful-tree-vigenere-repo\dataset\processed\D1_1KB.txt
+D2_10KB,Pride and Prejudice,https://www.gutenberg.org/files/1342/1342-0.txt,728846,563999,10240,a7735d75d901bc7016fd6641051f651c3f8ce940314b855d73f0ced7cd247f63,C:\Users\Advan\Downloads\files\graceful-tree-vigenere-repo\dataset\processed\D2_10KB.txt
+D3_50KB,Moby Dick,https://www.gutenberg.org/files/2701/2701-0.txt,1219043,955238,51200,f9627199377ebfbead5b88f20db8d37cca79d85d2504c05d39d884faad1b81b4,C:\Users\Advan\Downloads\files\graceful-tree-vigenere-repo\dataset\processed\D3_50KB.txt
+D4_100KB,Sherlock Holmes,https://www.gutenberg.org/files/1661/1661-0.txt,581425,446933,102400,6870f60a55f56a9d296388ae6ec2aa987961bd9d745aaf3521d1c4237c8039fa,C:\Users\Advan\Downloads\files\graceful-tree-vigenere-repo\dataset\processed\D4_100KB.txt

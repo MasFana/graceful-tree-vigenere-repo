@@ -1,0 +1,280 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+
+\title{\textbf{LAPORAN AKHIR}\\Metodologi Penelitian dan Proposal 2 Kelas D 2526-2\\\vspace{1em}Penguatan Vigenère Cipher Menggunakan Graceful Tree Labeling}
+\author{\textbf{Adrian Fathan Imama} \\ NIM: 232410103047 \\ \\ \textbf{Dosen Pembimbing:} \\ Prof. Drs. Antonius Cahya Prihandoko, M.App.Sc., Ph.D \\ \\ Program Studi Informatika \\ Fakultas Ilmu Komputer \\ Universitas Jember \\ 2026}
+\date{}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\section{Pendahuluan Singkat}
+
+\subsection{Latar Belakang Masalah}
+Perkembangan teknologi informasi yang pesat telah meningkatkan kebutuhan akan sistem keamanan data digital yang tangguh dan efisien. Vigenère Cipher merupakan salah satu algoritma kriptografi klasik yang masih banyak digunakan dalam studi dasar karena efisiensi dan kemudahan implementasinya. Namun, Vigenère Cipher memiliki kelemahan fundamental terhadap \textit{frequency analysis}, \textit{Kasiski examination}, dan \textit{brute force attack} khususnya apabila panjang kuncinya pendek dan berpola.
+
+Salah satu pendekatan potensial untuk memperkuat mekanisme kunci klasik ini berasal dari bidang teori graf, khususnya konsep \textit{graph labeling}. \textit{Graceful labeling} adalah proses pelabelan pada simpul (vertex) suatu graf dengan himpunan bilangan bulat sedemikian rupa sehingga selisih mutlak label antar simpul yang bertetangga menghasilkan label sisi (edge) yang unik dan berurutan secara bijektif. Distribusi label yang dihasilkan bersifat kompleks dan deterministik.
+
+Penelitian terdahulu (Prihandoko dkk., 2022; Pasaribu dkk., 2021) telah menunjukkan bahwa teori graf dapat digunakan untuk membangkitkan kunci (\textit{key generation}) atau tabel substitusi statis. Penelitian ini bertujuan untuk mengevaluasi penerapan struktur pohon berlabel graceful (\textit{Graceful Tree}) sebagai \textit{Pseudo-Random Number Generator} (PRNG) untuk membangkitkan urutan kunci secara dinamis melalui penelusuran (\textit{traversal}) pohon. Penelusuran ini akan menghasilkan kunci periodik yang diterapkan pada Vigenère Cipher, guna menguji apakah kompleksitas topologi graf mampu meningkatkan distribusi frekuensi ciphertext dan menutupi periodisitas kunci dibandingkan Vigenère standar.
+
+\subsection{Rumusan Masalah}
+\begin{enumerate}
+    \item Bagaimana merancang dan mengimplementasikan algoritma pembangkitan kunci Vigenère Cipher berbasis \textit{graceful labeling Tree Graf} melalui \textit{preorder traversal}?
+    \item Bagaimana pengaruh panjang periode kunci yang dihasilkan oleh \textit{Graceful Tree Graf} terhadap tingkat keacakan \textit{ciphertext}, diukur melalui entropi Shannon dan \textit{index of coincidence} (IC)?
+    \item Bagaimana ketahanan metode \textit{Graceful Tree Vigenère} terhadap analisis kriptografi (seperti pengujian periode kunci dan \textit{chosen-plaintext attack}) dibandingkan dengan Vigenère Cipher standar?
+\end{enumerate}
+
+\subsection{Metodologi Penelitian}
+Penelitian ini menggunakan metode eksperimental komputasional yang mencakup tahapan: (1) Pengumpulan dan prapemrosesan dataset teks berbahasa Inggris dari Project Gutenberg; (2) Pembuatan struktur pohon (seperti \textit{star}, \textit{path}, \textit{caterpillar}, dan \textit{balanced binary tree}) beserta \textit{graceful labeling}-nya; (3) Implementasi algoritma enkripsi Vigenère standar dan \textit{Graceful Tree Vigenère} menggunakan Python; (4) Pengujian kualitas \textit{ciphertext} (Entropi, IC, uji Chi-square); dan (5) Analisis kerentanan kriptografi (\textit{Kasiski test}, deteksi periode kunci, uji \textit{avalanche}, dan \textit{chosen-plaintext attack}) serta pengukuran kinerja komputasi (\textit{runtime} dan \textit{memory}).
+
+\section{Implementasi Rencana \& Progress Penelitian}
+
+\subsection{Rencana Operasional Penelitian}
+Penelitian dilaksanakan mulai Oktober hingga Desember 2025 dengan rencana sebagai berikut:
+\begin{itemize}
+    \item \textbf{Minggu 1–2 (Okt):} Studi literatur dan persiapan lingkungan kerja Python (\texttt{networkx}, \texttt{numpy}, \texttt{matplotlib}).
+    \item \textbf{Minggu 3–4 (Okt–Nov):} Perancangan pembentukan \textit{tree} dan algoritma \textit{backtracking} untuk \textit{graceful labeling}.
+    \item \textbf{Minggu 5–6 (Nov):} Pengumpulan dataset dari Project Gutenberg dan prapemrosesan data (A-Z).
+    \item \textbf{Minggu 7–8 (Nov):} Implementasi Vigenère standar dan GT-Vigenère serta pengujian metrik statistik (Entropi, IC).
+    \item \textbf{Minggu 9–10 (Des):} Simulasi eksploitasi kriptanalisis (\textit{period leakage}, \textit{chosen-plaintext}).
+    \item \textbf{Minggu 11–12 (Des):} Evaluasi hasil, visualisasi grafik, dan penyusunan laporan.
+\end{itemize}
+
+\textbf{Kebutuhan Instrumen:}
+\begin{itemize}
+    \item Perangkat Keras: Laptop berprosesor Ryzen 5 6600H, RAM 16 GB.
+    \item Perangkat Lunak: Python 3.11 dengan pustaka \textit{Data Science} pendukung.
+\end{itemize}
+
+\subsection{Penyesuaian Terhadap Kendala Teknis}
+Dalam implementasinya, ditemukan kendala pada skalabilitas algoritma \textit{graceful labeling}. Algoritma \textit{backtracking} dasar memiliki kompleksitas eksponensial yang menyebabkan \textit{timeout} pada pohon berorde lebih dari 12 simpul. 
+\textbf{Adaptasi yang dilakukan:} Penggunaan pohon dibatasi pada konfigurasi ukuran 5 hingga 15 simpul ($S_5, P_6, C_{10}, B_{15}$). Optimasi heuristik dengan mengurutkan derajat simpul secara \textit{descending} (\textit{fail-first principle}) diterapkan untuk mempercepat \textit{pruning} pada proses pelabelan graf.
+
+\subsection{Dokumentasi Progres Pelaksanaan}
+Keseluruhan implementasi telah diselesaikan. Program \textit{end-to-end} yang mengeksekusi pengumpulan data, enkripsi, dan visualisasi hasil terpusat pada \textit{script} \texttt{gtv\_end\_to\_end\_experiment.py}. Output hasil riset direkam dalam bentuk CSV di folder \texttt{results/} dan grafik perbandingan metrik di folder \texttt{figures/}.
+
+\section{Dataset Penelitian: Pengumpulan \& Validasi}
+
+\subsection{Teknik Pengumpulan Data Primer}
+Dataset dikumpulkan secara otomatis melalui metode \textit{scraping} dari domain publik Project Gutenberg. Teks bahasa Inggris dipilih karena distribusi frekuensi hurufnya yang baku (standar IC bahasa Inggris $\approx 0.0665$) yang ideal untuk dievaluasi perubahannya setelah enkripsi. Teks bersumber dari karya sastra: \textit{Pride and Prejudice} (Jane Austen), \textit{Moby Dick} (Herman Melville), dan \textit{The Adventures of Sherlock Holmes} (Arthur Conan Doyle).
+
+\subsection{Proses Pengolahan Data Awal}
+Teks yang diunduh (data mentah) melalui tahapan \textit{preprocessing} menggunakan modul \texttt{re} dan \texttt{unicodedata} pada Python. Proses meliputi normalisasi karakter \textit{unicode} ke ASCII, penghapusan tanda baca, angka, dan spasi, serta konversi seluruh huruf menjadi huruf kapital (A-Z).
+
+\subsection{Validasi Kualitas Data}
+Validasi data meliputi tiga tahapan:
+\begin{enumerate}
+    \item \textbf{Pembersihan Data (Cleaning):} Seluruh file diverifikasi secara ketat hanya berisi karakter A-Z tanpa terkecuali.
+    \item \textbf{Konsistensi Distribusi:} Dilakukan \textit{Chi-square test} terhadap frekuensi standar bahasa Inggris. Seluruh dataset menunjukkan nilai \textit{Index of Coincidence} dasar antara 0.0629 hingga 0.0664, memastikan kualitas teks linguistik yang representatif.
+    \item \textbf{Reliabilitas Dataset:} Dataset dipotong menjadi varian ukuran presisi 1 KB, 10 KB, 50 KB, dan 100 KB. Hasil final direkam integritasnya menggunakan \textit{hash} SHA-256 yang didokumentasikan di \texttt{manifest.sha256}.
+\end{enumerate}
+
+\subsection{Dokumentasi Dataset}
+Dataset final diorganisasikan pada direktori repositori proyek:
+\begin{itemize}
+    \item Mentah: \texttt{dataset/raw/*.txt}
+    \item Final: \texttt{dataset/processed/D1\_1KB.txt}, \texttt{D2\_10KB.txt}, \texttt{D3\_50KB.txt}, \texttt{D4\_100KB.txt}
+    \item Rekam Jejak Integritas: \texttt{results/dataset\_manifest.csv}
+\end{itemize}
+
+\section{Eksperimen \& Implementasi Metode}
+
+\subsection{Eksplorasi Data dan Analisis Deskriptif}
+Analisis pendahuluan menunjukkan bahwa dataset \textit{plaintext} D4 (100 KB, \textit{Sherlock Holmes}) memiliki Entropi sebesar 4.179 bits/char dan IC 0.0649. Karakteristik ini mencerminkan tingginya redundansi bahasa alami, yang menjadikannya sasaran empuk bagi \textit{frequency analysis}.
+
+\subsection{Implementasi Metode/Algoritma Penelitian}
+Algoritma \textit{Graceful Tree Vigenère} (GT-Vigenère) diimplementasikan berdasarkan integrasi struktur graf dan substitusi modular Vigenère:
+\begin{enumerate}
+    \item \textbf{Pembentukan Pohon \& Pelabelan:} Pohon dibangun berdasarkan parameter struktur ($S_5, P_6, C_{10}, B_{15}$). Fungsi \texttt{graceful\_labeling} memberikan label $f(v)$ dengan rentang $\{0, ..., |E|\}$ ke simpul pohon $v$.
+    \item \textbf{Pembangkitan Kunci (Key Generation):} Dilakukan penelusuran \textit{preorder traversal} pada pohon. Nilai kunci dasar (\textit{key\_base}) dibentuk dengan mengambil fungsi modulo 26 dari setiap label simpul yang dikunjungi berurutan: \texttt{key\_base = [label[v] \% 26 for v in traversal]}.
+    \item \textbf{Proses Enkripsi:} Enkripsi dilakukan murni secara Vigenère standar ($C_i = (P_i + K_i) \pmod{26}$), di mana kunci dasar (\textit{key\_base}) direplikasi secara siklik sepanjang teks \textit{plaintext}.
+\end{enumerate}
+
+Berikut adalah bentuk topologi dari masing-masing model graf beserta rute traversalnya:
+
+\begin{figure}[htbp]
+    \centering
+    % Pastikan path file gambar benar relatif terhadap file .tex Anda saat dicompile
+    \includegraphics[width=0.9\linewidth]{figures/tree_configurations.png}
+    \caption{Visualisasi Struktur Pohon Graceful dan Preorder Traversal}
+    \label{fig:tree_config}
+\end{figure}
+
+Implementasi teknis fungsi enkripsi pada kelas \texttt{GracefulTreeVigenere}:
+\begin{verbatim}
+def encrypt(self, plaintext: str) -> tuple[str, list[int]]:
+    p = text_to_indices(plaintext)
+    key = self.get_key(len(p)) # Mengulang urutan key_base sepanjang plaintext
+    return indices_to_text([(a + b) % 26 for a, b in zip(p, key)]), key
+\end{verbatim}
+
+\subsection{Pengujian Awal dan Tuning Parameter}
+Pengujian awal diverifikasi pada dataset D1 (1 KB) dengan melakukan enkripsi dan dekripsi. Verifikasi pemulihan data (\textit{decrypt\_ok}) tercapai pada tingkat 100\% untuk semua metode (Vigenère standar dan varian GT-Vigenère). Nilai \textit{key\_base} dipastikan selalu identik untuk setiap konfigurasi pohon yang sama (bersifat deterministik).
+
+\subsection{Evaluasi Performa Model}
+Evaluasi performa dieksekusi melalui \texttt{gtv\_end\_to\_end\_experiment.py} terhadap ukuran D4 (100 KB). Metode pembanding adalah Vigenère standar dengan kunci 4 karakter ("UNEJ") dan 11 karakter ("KRIPTOGRAFI").
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ringkasan Evaluasi Kinerja (Dataset D4 100KB)}
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lccccccc}
+        \toprule
+        \textbf{Metode} & \textbf{Key Length} & \textbf{Entropi (bits)} & \textbf{IC} & \textbf{Autocorr Peak} & \textbf{Kasiski Hits} & \textbf{Avalanche Span} & \textbf{Waktu Enkripsi} \\
+        \midrule
+        Vigenere-4 & 4 & 4.5543 & 0.0453 & 0.0669 & 42794 & 1.0 & 36.79 ms \\
+        Vigenere-11 & 11 & 4.6716 & 0.0399 & 0.0668 & 44255 & 1.0 & 35.10 ms \\
+        GT-S5 & 5 & 4.6302 & 0.0419 & 0.0666 & 43944 & 1.0 & 31.29 ms \\
+        GT-P6 & 6 & 4.6483 & 0.0410 & 0.0677 & 44155 & 1.0 & 33.23 ms \\
+        GT-C10 & 10 & 4.6851 & 0.0392 & 0.0660 & 44669 & 1.0 & 34.01 ms \\
+        GT-B15 & 15 & \textbf{4.6953} & \textbf{0.0387} & 0.0660 & 43405 & 1.0 & 31.37 ms \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+Pola metrik di atas jika direkapitulasi melalui instrumen uji panas (\textit{heatmap}) untuk keempat ukuran dataset dapat dilihat pada gambar di bawah:
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/metric_heatmaps.png}
+    \caption{Heatmap Metrik Evaluasi End-to-End Seluruh Dataset}
+    \label{fig:heatmap}
+\end{figure}
+
+Selain evaluasi distribusi frekuensi, eksperimen menyertakan simulasi serangan kriptanalisis berdasarkan \textit{known-plaintext} dan \textit{chosen-plaintext}. Jika \textit{ciphertext} dienkripsi dari teks homolog (contoh: "AAAAA..."), tingkat kebocoran kunci (\texttt{chosen\_plaintext\_leaks\_key}) terukur secara absolut sebesar \textbf{1.000 (100\%)} pada seluruh algoritma Vigenère standar maupun GT-Vigenère.
+
+\section{Analisis Hasil Eksperimen}
+
+\subsection{Interpretasi Hasil Eksperimen Terhadap Tujuan Penelitian}
+Penelitian ini bertujuan untuk mengevaluasi efektivitas \textit{Graceful Tree Graf} dalam meningkatkan keamanan Vigenère Cipher. Berdasarkan visualisasi pada Gambar \ref{fig:entropy_ic} dan metrik pada Tabel 1, konfigurasi pohon terbesar yakni GT-$B_{15}$ berhasil menghasilkan Entropi tertinggi (4.6953 bits) dan IC terendah (0.0387, sangat mendekati IC acak murni 0.0384).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/entropy_ic_d4.png}
+    \caption{Perbandingan Ciphertext Entropy dan Index of Coincidence (D4 100KB)}
+    \label{fig:entropy_ic}
+\end{figure}
+
+Namun demikian, perbaikan distribusi frekuensi ini \textbf{bukan} diakibatkan oleh perubahan mekanisme substitusi enkripsi. Berdasarkan analisis teknis atas algoritma, \textit{Graceful Tree Vigenère} pada dasarnya adalah \textit{Vigenère Cipher standar}. Topologi graf dan pelabelan graceful murni digunakan sebagai \textit{Pseudo-Random Number Generator} (PRNG) statis untuk membangkitkan \textit{key\_base}. 
+
+Sebagai contoh, penelusuran pohon $B_{15}$ menghasilkan array kunci tetap berjumlah 15 elemen: \texttt{[0, 14, 1, 12, 5, 6, 13, 3, 10, 2, 7, 11, 8, 4, 9]}. Peningkatan nilai Entropi dan IC pada konfigurasi ini berbanding lurus dengan parameter matematika klasik Vigenère: \textbf{semakin panjang periode kunci yang digunakan (dalam hal ini, periode = 15), semakin rata distribusi huruf pada \textit{ciphertext}}. Algoritma Vigenère standar dengan string kunci sepanjang 15 karakter acak akan menghasilkan profil statistik yang ekuivalen dengan GT-$B_{15}$.
+
+\subsection{Diskusi Kritis Terhadap Rumusan Masalah}
+Walaupun pemanfaatan \textit{graceful labeling} terbukti mampu menutupi jejak linguistik (\textit{frequency analysis}) secara lebih baik berkat panjang periodenya, evaluasi kriptanalisis yang ketat menunjukkan batas kemampuannya. 
+
+Merujuk pada analisis visual di Gambar \ref{fig:period_leakage} dan Gambar \ref{fig:cryptanalysis}, parameter \texttt{Key Period Match Rate} menghasilkan nilai absolut 1.0 pada semua metode yang diuji. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/period_leakage_d4.png}
+    \caption{Indikator Kebocoran Periode Kunci (Period Leakage)}
+    \label{fig:period_leakage}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/cryptanalysis_indicators_d4.png}
+    \caption{Indikator Serangan Kriptanalisis (Kasiski \& Avalanche)}
+    \label{fig:cryptanalysis}
+\end{figure}
+
+Lebih jauh, simulasi serangan \textit{chosen-plaintext} mencontohkan bahwa ketika diberi \textit{plaintext} "AAAAA...", \textit{ciphertext} yang terbentuk akan membongkar \textit{key\_base} dari pohon graf itu sendiri. Ini mengonfirmasi bahwa setelah fase pembentukan \textit{key\_base} selesai, wujud struktural graf (pohon) hilang secara kriptografis; sifatnya bergeser menjadi kunci siklik biasa.
+
+Metode ini mewarisi kelemahan bawaan Vigenère Cipher secara keseluruhan. Efek \textit{avalanche} (\texttt{avalanche\_propagation\_span}) tertahan di nilai konstan 1.0; yang artinya pengubahan 1 bit pada \textit{plaintext} hanya memengaruhi titik korespondensi di \textit{ciphertext} tanpa memberikan daya difusi (\textit{diffusion}) sama sekali. Waktu komputasi (\textit{runtime}) dan memori juga tidak berbeda secara asimtotik ($O(N)$), yaitu berada di rentang efisien 31–36 ms (lihat Gambar \ref{fig:runtime} dan Gambar \ref{fig:resource}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/runtime_scaling.png}
+    \caption{Skalabilitas Waktu Eksekusi (Runtime Scaling)}
+    \label{fig:runtime}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/resource_usage_d4.png}
+    \caption{Penggunaan Sumber Daya (Waktu dan Memori) pada D4 100KB}
+    \label{fig:resource}
+\end{figure}
+
+\subsection{Keterbatasan Penelitian dan Rekomendasi Perbaikan}
+\begin{enumerate}
+    \item \textbf{Keterbatasan Kriptografis (Kerentanan Deterministik):} Implementasi kunci berbasis penelusuran pohon graf tidak memiliki elemen pengacakan dinamis (\textit{stateful keystream}) pada saat enkripsi berjalan. Setelah periode kuncinya diketahui (menggunakan metode Kasiski), kunci efektif dapat dideduksi secara langsung.
+    \item \textbf{Keterbatasan Struktural:} Ruang kunci (\textit{keyspace}) sangat terbatas bergantung pada ragam \textit{graceful labeling} dari tipe pohon tertentu. 
+    \item \textbf{Rekomendasi Perbaikan:} Untuk mengamankan struktur kunci graf, algoritma masa depan wajib menerapkan hibridisasi. Urutan kunci dari \textit{graceful tree} harus dioperasikan dalam mode rantai berumpan balik (misal: \textit{Cipher Block Chaining} atau \textit{Autokey}) sehingga sifat periodik dan siklik dari struktur graf dapat dihancurkan selama proses substitusi berlangsung.
+\end{enumerate}
+
+\section{Kesimpulan \& Rekomendasi}
+
+\subsection{Ringkasan Hasil Utama}
+Penelitian ini telah merancang, mengimplementasikan, dan mengevaluasi penerapan \textit{Graceful Tree Graf} pada Vigenère Cipher. Eksperimen berbasis komputasi secara end-to-end membuktikan bahwa:
+\begin{enumerate}
+    \item Pemanfaatan \textit{graceful labeling} dan \textit{preorder traversal} pada graf ($S_5, P_6, C_{10}, B_{15}$) berhasil diimplementasikan 100\% sebagai generator kunci Vigenère.
+    \item GT-$B_{15}$ menghasilkan kualitas statistika (\textit{Entropy} = 4.6953, IC = 0.0387) yang lebih baik dari Vigenère berperiode pendek (4 dan 11). Namun, hasil analisis kritis empiris memastikan bahwa perbaikan metrik statistik ini semata-mata dikarenakan oleh bertambahnya panjang efektif periode kunci (sepanjang $n$ simpul graf), bukan karena perubahan perilaku substitusi enkripsi secara fundamental.
+    \item GT-Vigenère mempertahankan kompleksitas efisien $O(N)$ dalam komputasi \textit{runtime}. Namun, ia tetap menderita kerentanan kritis yang sama persis seperti Vigenère klasik, yakni kebocoran periode 100\% dan kerentanan absolut terhadap \textit{chosen-plaintext attack}.
+\end{enumerate}
+
+\subsection{Implikasi Penelitian}
+Implikasi paling mendasar dari riset ini adalah mengoreksi asumsi konseptual dalam penggunaan struktur graf pada kriptografi klasik. Teori graf dan \textit{graceful labeling} sangat mumpuni sebagai \textit{Pseudo-Random Number Generator} (PRNG) deterministik yang menambah kompleksitas \textit{keyspace}, namun \textbf{tidak cukup} apabila diintegrasikan secara mentah (sebatas kunci siklik) pada sistem substitusi polialfabetik sederhana. Ketahanan terhadap analisis kriptologi modern tidak dapat dicapai hanya melalui optimasi \textit{key generation} apabila fungsi intinya masih merupakan $C_i = (P_i + K_i) \pmod{26}$.
+
+\subsection{Arah Penelitian Lanjutan}
+Berdasarkan bukti empiris dan evaluasi keterbatasan yang objektif, maka direkomendasikan arah penelitian lanjutan berupa:
+\begin{enumerate}
+    \item \textbf{Transisi ke Cipher Non-Periodik:} Menggunakan keluaran penelusuran graf sebagai benih awal (\textit{seed}) untuk algoritma kunci aliran (\textit{Stream Cipher}) dengan mekanisme umpan balik, menghindari repetisi siklik yang rentan analisis Kasiski.
+    \item \textbf{Kombinasi dengan Metode Difusi:} Mengintegrasikan model \textit{graceful tree key} ini dengan mekanisme enkripsi transposisi (\textit{permutation}) atau mode operasi modern untuk menciptakan efek \textit{Avalanche} (\textit{diffusion \& confusion}).
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{balaraman2021}
+Balaraman, D., Veerasamy, M., \& Balaji, V. (2021). An efficient cryptosystem using Playfair cipher together with graph labeling techniques. \textit{Journal of Physics: Conference Series, 1964}(2), 022016. \url{https://doi.org/10.1088/1742-6596/1964/2/022016}
+
+\bibitem{bhat2024}
+Bhat, D., K. N., M., \& Broumi, S. (2024). Key generation in cryptography using radio path coloring. \textit{IEEE Access, PP}, 1–1. \url{https://doi.org/10.1109/ACCESS.2024.3392598}
+
+\bibitem{gallian2021}
+Gallian, J. A. (2021). A dynamic survey of graph labeling. \textit{Electronic Journal of Combinatorics, 1}, DS6. \url{https://doi.org/10.37236/27}
+
+\bibitem{murugan2025}
+Murugan, P., \& Nagarajan, S. (2025). Geometric mean labeling in cryptography: A graph-based approach to enhanced security and performance. \textit{Contemporary Mathematics}, 2698–2725. \url{https://doi.org/10.37256/cm.6220256020}
+
+\bibitem{pasaribu2021}
+Pasaribu, M., Yundari, Y., \& Ilyas, M. (2021). Graceful labeling and Skolem graceful labeling on the U-star graph and its application in cryptography. \textit{Jambura Journal of Mathematics, 3}(2), 103–114. \url{https://doi.org/10.34312/jjom.v3i2.9992}
+
+\bibitem{prihandoko2022}
+Prihandoko, A. C., Agustin, I. H., \& Dafik, D. (2022). Stream-keys generation based on graph labeling for strengthening Vigenere encryption. \textit{International Journal of Electrical and Computer Engineering (IJECE), 12}(4), 3960–3969. \url{https://doi.org/10.11591/ijece.v12i4.pp3960-3969}
+
+\bibitem{ranasinghe2025}
+Ranasinghe, R., Bandara, V., \& Athapaththtu, A. M. S. L. K. (2025). Symmetric encryption using snake graphs and supermagic covering. \textit{Journal of the National Science Foundation of Sri Lanka, 52}(4), 435–440. \url{https://doi.org/10.4038/jnsfsr.v52i4.12196}
+
+\bibitem{shruthy2022a}
+Shruthy, V. N. J., \& Maheswari, V. (2022). An efficient encryption process with graceful labeling – A hybrid approach. \textit{AIP Conference Proceedings, 2385}(1), 130032. \url{https://doi.org/10.1063/5.0071137}
+
+\bibitem{shruthy2022b}
+Shruthy, V., \& Veerasamy, M. (2022). A hybrid combination of symmetric and asymmetric encryption technique with graph labeling. \textit{AIP Conference Proceedings, 2516}, 120002. \url{https://doi.org/10.1063/5.0108506}
+
+\bibitem{anusha2025}
+Anusha, K., Kumudakshi, K., \& Dhanyashree, S. (2025). Secure message transmission using k-sequential labeling of digraphs. \textit{Journal of Intelligent \& Fuzzy Systems, 0}(0). \url{https://doi.org/10.1177/18758967251346347}
+
+\bibitem{stallings2017}
+Stallings, W. (2017). \textit{Cryptography and Network Security: Principles and Practice} (7th ed.). Pearson Education.
+
+\bibitem{weerarathna2024}
+Weerarathna, M.D.M.C.P., Perera, A.A.I., \& Ranasinghe, P.G.R.S. (2024). A Novel Encryption Algorithm using Skolem Graceful Labeling. \textit{Proceedings of the Annual International Conference on Business Innovation (ICOBI 2023)}. University of Peradeniya, Sri Lanka.
+
+\bibitem{lee1991}
+Lee, S.M., \& Shee, S.C. (1991). On Skolem Graceful Graphs. \textit{Discrete Mathematics, 93}, 195–200.
+
+\end{thebibliography}
+
+\end{document}
